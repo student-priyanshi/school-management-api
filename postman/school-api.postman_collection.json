@@ -1,0 +1,44 @@
+
+---
+
+# Step 11: Minimal Postman collection (repo me include)
+**`postman/school-api.postman_collection.json`**
+```json
+{
+  "info": {
+    "name": "School Management API",
+    "_postman_id": "auto-generated",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"ABC School\",\n  \"address\": \"Mumbai, India\",\n  \"latitude\": 19.0760,\n  \"longitude\": 72.8777\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/addSchool", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","addSchool"] }
+      }
+    },
+    {
+      "name": "List Schools",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/api/listSchools?latitude=19.07&longitude=72.87",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api","listSchools"],
+          "query": [
+            { "key": "latitude", "value": "19.07" },
+            { "key": "longitude", "value": "72.87" }
+          ]
+        }
+      }
+    }
+  ]
+}
